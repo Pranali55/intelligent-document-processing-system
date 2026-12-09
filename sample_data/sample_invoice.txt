@@ -1,0 +1,11 @@
+TAX INVOICE
+Invoice Number: INV-2026-0042
+Date: 2026-11-18
+Bill To: Example Customer
+Email: accounts@example.com
+Phone: +91 98765 43210
+Description: Software development services
+Subtotal: INR 25000.00
+Tax: INR 4500.00
+Grand Total: INR 29500.00
+Payment due: 2026-12-18

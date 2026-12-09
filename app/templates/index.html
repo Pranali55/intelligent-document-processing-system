@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Intelligent Document Processing</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<header class="topbar"><div><span class="brand-mark">ID</span><span class="brand">DocuMind</span></div><span class="top-note">INTELLIGENT DOCUMENT PROCESSING</span></header>
+<main class="container">
+  <section class="hero"><div><p class="eyebrow">DOCUMENT OPERATIONS</p><h1>Turn documents into<br><span>structured data.</span></h1><p class="sub">Upload business documents, automatically classify them, extract key fields and route uncertain results for human review.</p></div>
+  <div class="upload-card"><div class="upload-icon">↑</div><h2>Upload a document</h2><p>PDF, DOCX, TXT or image · up to 15 MB</p><label class="upload-button" for="fileInput">Choose file</label><input id="fileInput" type="file" accept=".pdf,.docx,.txt,.png,.jpg,.jpeg,.tiff,.bmp"><div id="uploadStatus" class="upload-status">Or choose a file from your computer</div></div></section>
+  <section class="metrics"><article><span>Total documents</span><strong>{{ total }}</strong><small>All uploaded files</small></article><article><span>Processed</span><strong>{{ processed }}</strong><small>Ready for downstream use</small></article><article><span>Needs review</span><strong>{{ review }}</strong><small>Human verification queue</small></article></section>
+  <section class="section-head"><div><p class="eyebrow">WORKSPACE</p><h2>Recent documents</h2></div><button class="refresh" onclick="loadDocuments()">Refresh list ↻</button></section>
+  <div class="table-wrap"><table><thead><tr><th>Document</th><th>Type</th><th>Confidence</th><th>Status</th><th>Uploaded</th><th></th></tr></thead><tbody id="documentRows">
+  {% for d in recent %}<tr><td><strong>{{ d.original_filename }}</strong><small>#{{ d.id }}</small></td><td>{{ d.document_type.replace('_',' ')|title }}</td><td>{{ (d.confidence * 100)|round|int }}%</td><td><span class="status {{ d.status }}">{{ d.status.replace('_',' ') }}</span></td><td>{{ d.created_at.strftime('%d %b %Y') if d.created_at else '—' }}</td><td><button class="view-btn" onclick="viewDocument({{ d.id }})">View</button></td></tr>
+  {% else %}<tr><td colspan="6" class="empty">No documents yet. Upload a file to start processing.</td></tr>{% endfor %}
+  </tbody></table></div>
+  <section class="detail-panel" id="detailPanel" hidden><div class="section-head"><div><p class="eyebrow">DOCUMENT DETAIL</p><h2 id="detailTitle">Extracted information</h2></div><button class="refresh" onclick="closeDetail()">Close ×</button></div><div id="detailContent"></div></section>
+  <footer>DocuMind · Portfolio demonstration · Verify extracted data before business use.</footer>
+</main>
+<script src="/static/js/app.js"></script>
+</body></html>
