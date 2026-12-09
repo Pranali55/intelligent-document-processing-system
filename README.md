@@ -66,23 +66,4 @@ Mark reviewed:
 curl.exe -X PATCH "http://127.0.0.1:8000/api/documents/1/review" -H "Content-Type: application/json" -d "{\"status\":\"reviewed\",\"review_notes\":\"Verified\"}"
 ```
 
-## GitHub upload
-Create an empty GitHub repository named `intelligent-document-processing-system`, then run:
-```powershell
-git init
-git add .
-git commit -m "Initial commit: Intelligent Document Processing System"
-git branch -M main
-git remote add origin https://github.com/YOUR-USERNAME/intelligent-document-processing-system.git
-git push -u origin main
-```
-Replace `YOUR-USERNAME` with your GitHub username.
 
-## Resume project description
-**Intelligent Document Processing System | Python, FastAPI, OCR, SQLAlchemy, SQLite**
-- Built a document processing workflow to upload PDF, DOCX, text and image files, extract content and classify business documents.
-- Implemented rule-based field extraction for invoices, purchase orders, resumes and common contact/date/currency fields.
-- Added confidence scoring, a human-in-the-loop review queue, document history, REST APIs and persistent storage.
-
-## Important limitations
-This is a learning/portfolio MVP, not an enterprise-grade IDP platform. Classification and extraction are rule-based, not trained ML/LLM models. OCR for images requires separately installed Tesseract. Scanned PDFs may need a dedicated OCR pass (not currently automatic). Extraction can be inaccurate; verify every result before operational use. Identity-document support is generic classification only—avoid uploading real identity documents or sensitive customer data. Add authentication, encryption, malware scanning, retention controls, audit logging and access controls before any real deployment.
